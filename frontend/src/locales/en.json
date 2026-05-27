@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "experience": "Experience",
+    "projects": "Projects",
+    "certifications": "Certifications",
+    "contact": "Contact",
+    "ai": "AI Tools"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Rajan Kumar",
+    "roles": ["AWS Cloud Engineer", "DevOps Engineer", "MLOps Engineer", "Platform Engineer", "Site Reliability Engineer"],
+    "description": "Building scalable cloud infrastructure, automating deployments, and engineering reliable systems on AWS. Currently pursuing AWS Solutions Architect certification.",
+    "cta_work": "View My Work",
+    "cta_contact": "Get In Touch",
+    "cta_resume": "Download Resume",
+    "location": "Coimbatore, Tamil Nadu, India",
+    "status": "Open to Opportunities"
+  },
+  "about": {
+    "label": "About Me",
+    "title": "Crafting Cloud Infrastructure with Precision",
+    "bio1": "I'm an AWS Cloud & DevOps Engineer with hands-on experience building production-grade infrastructure, CI/CD pipelines, and container orchestration systems. My journey began with an intensive DevOps training and internship at StarAgile, where I worked with real-world tools across multi-environment setups.",
+    "bio2": "Beyond my internship, I've independently built end-to-end projects — from a full MLOps sentiment analysis pipeline to a production-grade GitOps CI/CD system — demonstrating that I learn fast and deliver results.",
+    "bio3": "I'm passionate about Platform Engineering and Site Reliability Engineering, always looking for ways to make systems more resilient, observable, and cost-effective.",
+    "facts_title": "Quick Facts",
+    "facts": {
+      "location": "Coimbatore, Tamil Nadu",
+      "education": "BBA with Computer Applications",
+      "experience": "DevOps Intern @ StarAgile",
+      "languages": "Hindi • English • Tamil",
+      "interests": "Cloud Cost Optimization, MLOps, SRE",
+      "certification": "AWS SAA-C03 (In Progress)"
+    },
+    "download_resume": "Download Resume"
+  },
+  "skills": {
+    "label": "Technical Skills",
+    "title": "My Technology Arsenal",
+    "categories": {
+      "aws": "AWS Cloud",
+      "containers": "Containers & Orchestration",
+      "cicd": "CI/CD & Version Control",
+      "iac": "Infrastructure as Code",
+      "monitoring": "Monitoring & Observability",
+      "scripting": "Scripting & Automation",
+      "os": "OS & Networking"
+    }
+  },
+  "experience": {
+    "label": "Experience",
+    "title": "Where I've Worked",
+    "present": "Present",
+    "internship": {
+      "role": "DevOps Engineer Intern",
+      "company": "StarAgile",
+      "location": "Bengaluru, Karnataka",
+      "period": "April 2025 – Present",
+      "points": [
+        "Provisioned and managed AWS infrastructure (VPC, EKS, EC2, IAM, RDS) using Terraform with reusable modules and remote state backends",
+        "Set up and maintained Amazon EKS clusters with HPA and cluster autoscaling policies",
+        "Built Jenkins Multibranch CI/CD pipelines — cutting release cycle from 90 minutes to under 30 minutes",
+        "Integrated Trivy container scanning and SonarQube static analysis into CI/CD pipelines",
+        "Designed Prometheus & Grafana dashboards — enabling 40% faster incident detection",
+        "Applied IAM least-privilege controls and configured AWS Secrets Manager for secure credential handling"
+      ]
+    }
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "Things I've Built",
+    "view_github": "GitHub",
+    "view_demo": "Live Demo",
+    "all": "All",
+    "aws": "AWS",
+    "devops": "DevOps",
+    "ml": "ML/AI",
+    "kubernetes": "Kubernetes"
+  },
+  "certifications": {
+    "label": "Certifications",
+    "title": "Credentials & Training",
+    "in_progress": "In Progress"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Let's Work Together",
+    "description": "I'm currently open to new opportunities. Whether you have a question, a project, or just want to say hi — my inbox is always open.",
+    "name": "Your Name",
+    "email": "Your Email",
+    "subject": "Subject",
+    "message": "Your Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully! I'll get back to you soon.",
+    "error": "Something went wrong. Please try again.",
+    "info": {
+      "email": "rajansofficiall@gmail.com",
+      "location": "Coimbatore, Tamil Nadu, India",
+      "availability": "Open to Remote & Relocation"
+    }
+  },
+  "ai": {
+    "description": "Use intelligent career insights, proposal tools, and quick project summaries to explore Rajan's skills and fit. All features are built to be polished, concise, and ready for professional review.",
+    "label": "AI Tools",
+    "title": "AI-Powered Features",
+    "chat": {
+      "title": "Ask Rajan",
+      "description": "Ask anything about my experience, projects, or skills",
+      "placeholder": "Ask me anything about Rajan...",
+      "send": "Send",
+      "thinking": "Thinking...",
+      "greeting": "Hi! I'm Rajan's AI assistant. Ask me anything about his experience, projects, skills, or availability!",
+      "error": "Sorry, I couldn't complete your request. Please try again."
+    },
+    "jd_matcher": {
+      "title": "JD Matcher",
+      "description": "Paste a job description to see how well Rajan matches",
+      "placeholder": "Paste job description here...",
+      "analyze": "Analyze Match",
+      "analyzing": "Analyzing...",
+      "match_score": "Match Score",
+      "strengths": "Strengths",
+      "gaps": "Skill Gaps"
+    },
+    "cover_letter": {
+      "title": "Cover Letter Generator",
+      "description": "Generate a personalized cover letter for any role",
+      "company": "Company Name",
+      "role": "Job Role",
+      "generate": "Generate",
+      "generating": "Generating...",
+      "copy": "Copy to Clipboard",
+      "copied": "Copied!"
+    },
+    "skill_gap": {
+      "title": "Skill Gap Analyzer",
+      "description": "Enter a target role to see skill gaps and learning path",
+      "role_placeholder": "e.g. Senior DevOps Engineer at Google",
+      "analyze": "Analyze",
+      "current": "Current Skills",
+      "missing": "Skills to Learn",
+      "path": "Learning Path"
+    },
+    "project_explainer": {
+      "title": "Project Explainer",
+      "description": "Get a simple explanation of any of my projects",
+      "select": "Select a project",
+      "explain": "Explain",
+      "explaining": "Explaining..."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "built_with": "Built with React, Node.js & deployed on AWS"
+  }
+}
