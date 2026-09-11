@@ -1,258 +1,144 @@
-# 🚀 Rajan Kumar — Portfolio Website
+# Rajan Kumar: Portfolio Website
 
-> AWS Cloud & DevOps Engineer Portfolio  
-> Built with React + Node.js + MongoDB · Deployed on AWS EC2 Free Tier · $0/month
+A full-stack personal portfolio with built-in AI assistants: React and Vite on the front end, a Node.js/Express API, MongoDB, and Llama models served by Groq, packaged with Docker Compose behind Nginx.
 
----
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white)
 
-## ⚡ Tech Stack
+## Features
+
+- **AI assistants** powered by Groq (`llama-3.1-8b-instant`): an *Ask Rajan* chat, a job-description matcher, a cover-letter writer, a skill-gap analysis and a project explainer
+- **Contact form** that emails the owner through Gmail SMTP (Nodemailer), sends the visitor an auto-reply and stores the message in MongoDB
+- **Résumé download** with a download counter
+- **Visitor statistics**
+- **Three languages:** English, Hindi and Tamil, with i18next
+- **Dark and light themes** that persist, Framer Motion animations and a custom cursor
+- **Projects section** with filtering; responsive on mobile, tablet and desktop
+
+## Architecture
+
+```mermaid
+flowchart LR
+    B["Browser"] --> N["Nginx reverse proxy<br/>ports 80 / 443"]
+    N --> F["frontend container<br/>React build"]
+    N --> A["backend container<br/>Node.js + Express"]
+    A --> M[("MongoDB")]
+    A --> G["Groq API"]
+    A --> S["Gmail SMTP"]
+```
+
+## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 18 + Vite + Tailwind CSS + Framer Motion |
-| Backend | Node.js + Express |
-| Database | MongoDB Atlas (Free Forever) |
-| AI | Groq API (Free Tier — 14,400 req/day) |
-| Email | Nodemailer + Gmail SMTP |
-| Proxy | Nginx |
-| Containers | Docker + Docker Compose |
-| Cloud | AWS EC2 t2.micro (Free Tier) |
-| SSL | Let's Encrypt (Certbot) |
+| Frontend | React 18, Vite, Tailwind CSS, Framer Motion, i18next |
+| Backend | Node.js, Express |
+| Database | MongoDB: the bundled `mongo` Compose service, or MongoDB Atlas through `MONGODB_URI` |
+| AI | Groq API |
+| Email | Nodemailer with Gmail SMTP |
+| Delivery | Docker Compose, Nginx, Let's Encrypt (Certbot), AWS EC2 |
 
----
+## API
 
-## 🔑 Step 1 — Get Your API Keys (All Free)
-
-### Gmail App Password
-1. Go to [myaccount.google.com](https://myaccount.google.com)
-2. Security → 2-Step Verification → App Passwords
-3. Select app: Mail, device: Other → Generate
-4. Copy the 16-character password
-
-### Groq API Key
-1. Go to [console.groq.com](https://console.groq.com)
-2. Sign up (free, no card needed)
-3. API Keys → Create API Key
-4. Copy the key
-
-### MongoDB Atlas URI
-1. Go to [mongodb.com/atlas](https://mongodb.com/atlas)
-2. Sign up → Create Free Cluster (M0 tier)
-3. Database Access → Add User (username + password)
-4. Network Access → Add IP → Allow from anywhere (0.0.0.0/0)
-5. Connect → Drivers → Copy connection string
-6. Replace `<password>` with your DB password
-
----
-
-## ☁️ Step 2 — Launch AWS EC2
-
-1. Go to [AWS Console](https://console.aws.amazon.com) → EC2 → Launch Instance
-2. Settings:
-   - **Name:** portfolio-server
-   - **AMI:** Ubuntu Server 22.04 LTS (Free tier eligible)
-   - **Instance type:** t2.micro (Free tier)
-   - **Key pair:** Create new → Download `.pem` file (SAVE THIS!)
-   - **Storage:** 20 GB gp2
-
-3. **Security Group — Add these rules:**
-
-| Type | Protocol | Port | Source |
-|---|---|---|---|
-| SSH | TCP | 22 | My IP |
-| HTTP | TCP | 80 | Anywhere |
-| HTTPS | TCP | 443 | Anywhere |
-
-4. Launch the instance
-5. Note your **Public IPv4 address**
-
----
-
-## 🔗 Step 3 — Point Domain to EC2 (Route 53)
-
-1. Go to Route 53 → Hosted Zones → Your domain
-2. Create Record:
-   - Type: A
-   - Name: @ (root)
-   - Value: Your EC2 Public IP
-   - TTL: 300
-3. Also create: www → same IP
-
-Wait 5–15 minutes for DNS to propagate.
-
----
-
-## 🐳 Step 4 — Deploy on EC2
-
-SSH into your server:
-```bash
-chmod 400 your-key.pem
-ssh -i your-key.pem ubuntu@YOUR_EC2_IP
-```
-
-Run the setup script:
-```bash
-# Update system
-sudo apt update && sudo apt upgrade -y
-
-# Install Docker
-curl -fsSL https://get.docker.com | sh
-sudo usermod -aG docker ubuntu
-newgrp docker
-
-# Install Docker Compose
-sudo curl -L "https://github.com/docker/compose/releases/latest/download/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-sudo chmod +x /usr/local/bin/docker-compose
-
-# Install Certbot (for HTTPS)
-sudo apt install certbot python3-certbot-nginx -y
-
-# Clone your repo
-git clone https://github.com/YOUR_USERNAME/portfolio.git
-cd portfolio
-
-# Set up environment variables
-cp .env.example .env
-nano .env
-# Fill in: GMAIL_APP_PASSWORD, GROQ_API_KEY, MONGODB_URI, FRONTEND_URL
-```
-
----
-
-## 🔒 Step 5 — Get Free HTTPS (SSL)
-
-```bash
-# Get SSL certificate (replace with your domain)
-sudo certbot certonly --standalone -d yourdomain.com -d www.yourdomain.com
-
-# Uncomment the HTTPS block in nginx/default.conf
-# Replace 'yourdomain.com' with your actual domain
-nano nginx/default.conf
-
-# Also uncomment the HTTP → HTTPS redirect line
-```
-
----
-
-## 🚀 Step 6 — Launch Everything
-
-```bash
-# Build and start all containers
-docker-compose up -d --build
-
-# Check all containers are running
-docker-compose ps
-
-# View logs
-docker-compose logs -f
-```
-
-Your site is now live at **https://yourdomain.com** ✅
-
----
-
-## 🔄 Update the Site
-
-```bash
-cd portfolio
-git pull
-docker-compose up -d --build
-```
-
----
-
-## 📋 Useful Commands
-
-```bash
-# Stop all containers
-docker-compose down
-
-# View backend logs
-docker-compose logs backend -f
-
-# View frontend logs
-docker-compose logs frontend -f
-
-# Restart a single service
-docker-compose restart backend
-
-# Check container status
-docker-compose ps
-
-# Free up space
-docker system prune -f
-```
-
----
-
-## 💰 Monthly Cost Breakdown
-
-| Service | Cost |
+| Route file | Endpoints |
 |---|---|
-| EC2 t2.micro | $0 (12 months free tier) |
-| EBS Storage 20GB | $0 (30GB free) |
-| MongoDB Atlas M0 | $0 (free forever) |
-| Groq AI API | $0 (14,400 req/day free) |
-| Gmail SMTP | $0 (500/day free) |
-| Let's Encrypt SSL | $0 (free forever) |
-| **Total** | **$0/month** |
+| `backend/routes/ai.js` | `POST /chat`, `POST /jd-match`, `POST /cover-letter`, `POST /skill-gap`, `POST /explain-project` |
+| `backend/routes/contact.js` | `POST /` |
+| `backend/routes/resume.js` | `GET /download`, `GET /count` |
+| `backend/routes/stats.js` | `POST /visit`, `GET /` |
 
-> After 12 months, EC2 t2.micro costs ~$8.50/month if you want to continue.
+Each router is mounted under its own prefix in `backend/server.js`.
 
----
+## Configuration
 
-## 🛠 Features
+Copy `.env.example` to `.env` and fill in:
 
-- ✅ Dark / Light mode with persistence
-- ✅ 3 Language support (English / Hindi / Tamil)
-- ✅ Resume download with counter
-- ✅ Contact form → Email to Gmail + auto-reply to sender
-- ✅ Contact messages saved to MongoDB
-- ✅ 5 AI Features (Ask Rajan, JD Matcher, Cover Letter, Skill Gap, Project Explainer)
-- ✅ 8 Projects with filtering
-- ✅ Smooth animations with Framer Motion
-- ✅ Custom gold cursor
-- ✅ Fully responsive (mobile, tablet, desktop)
-- ✅ Docker + Docker Compose
-- ✅ HTTPS with Let's Encrypt
+| Variable | Where to get it |
+|---|---|
+| `GROQ_API_KEY` | [console.groq.com](https://console.groq.com) → API Keys |
+| `MONGODB_URI` | A MongoDB Atlas connection string, or the bundled `mongo` service |
+| `GMAIL_APP_PASSWORD` | Google Account → Security → 2-Step Verification → App passwords |
+| `FRONTEND_URL` | The site's public URL |
 
----
+## Run locally
 
-## 📁 Project Structure
-
+```bash
+cp .env.example .env
+docker compose up -d --build
+docker compose ps
 ```
-portfolio/
-├── frontend/              # React + Vite
+
+Open http://localhost.
+
+## Deploy to AWS EC2
+
+1. Launch an Ubuntu instance. Security group: SSH (22) from your IP only; HTTP (80) and HTTPS (443) from anywhere.
+2. Point your domain's `A` records for `@` and `www` at the instance's public IP.
+3. Install Docker and Certbot:
+
+   ```bash
+   curl -fsSL https://get.docker.com | sh
+   sudo usermod -aG docker ubuntu && newgrp docker
+   sudo apt install -y certbot
+   ```
+
+4. Clone and configure:
+
+   ```bash
+   git clone https://github.com/RajGenStack/new-projectsx-2004.git portfolio
+   cd portfolio
+   cp .env.example .env && nano .env
+   ```
+
+5. Issue a certificate while port 80 is still free:
+
+   ```bash
+   sudo certbot certonly --standalone -d yourdomain.com -d www.yourdomain.com
+   ```
+
+   Then uncomment the HTTPS server block and the HTTP-to-HTTPS redirect in `nginx/default.conf`, replacing `yourdomain.com` with your domain.
+
+6. Start the stack:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+To update the site: `git pull && docker compose up -d --build`.
+
+## Project structure
+
+```text
+├── frontend/              React + Vite
 │   ├── src/
-│   │   ├── components/    # All section components
-│   │   ├── context/       # Theme context
-│   │   ├── hooks/         # Custom hooks (cursor)
-│   │   ├── locales/       # EN / HI / TA translations
-│   │   ├── assets/        # Photo, images
-│   │   ├── data.js        # Projects, skills, certs data
-│   │   ├── i18n.js        # i18next config
-│   │   ├── App.jsx        # Main app
-│   │   └── main.jsx       # Entry point
+│   │   ├── components/    Hero, About, Skills, Projects, Experience, Certifications, AI section, Contact
+│   │   ├── context/       Theme context
+│   │   ├── hooks/         Custom cursor
+│   │   ├── locales/       en, hi and ta translations
+│   │   ├── data.js        Projects, skills and certifications
+│   │   └── i18n.js        i18next configuration
 │   ├── Dockerfile
 │   └── nginx.conf
-├── backend/               # Node.js + Express
-│   ├── routes/
-│   │   ├── contact.js     # Email + MongoDB
-│   │   ├── resume.js      # PDF download + counter
-│   │   ├── ai.js          # 5 AI features via Groq
-│   │   └── stats.js       # Visitor analytics
-│   ├── assets/            # Resume PDF
-│   ├── db.js              # MongoDB connection
-│   ├── server.js          # Express server
+├── backend/               Node.js + Express
+│   ├── routes/            ai, contact, resume, stats
+│   ├── assets/            Résumé PDF
+│   ├── db.js              MongoDB connection
+│   ├── server.js
 │   └── Dockerfile
-├── nginx/
-│   └── default.conf       # Reverse proxy config
+├── nginx/default.conf     Reverse proxy
 ├── docker-compose.yml
-├── .env.example
-├── .gitignore
-└── README.md
+└── .env.example
 ```
 
 ---
 
-Built with ❤️ by **Rajan Kumar** | [GitHub](https://github.com/RajGenStack) | [LinkedIn](https://www.linkedin.com/in/rajan-kumar42)
+<div align="center">
+  <sub>Built by <a href="https://github.com/RajGenStack">Rajan Kumar</a> · <a href="https://www.linkedin.com/in/rajan-kumar42">LinkedIn</a></sub>
+</div>
