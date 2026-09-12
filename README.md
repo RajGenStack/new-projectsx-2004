@@ -12,6 +12,18 @@ A full-stack personal portfolio with built-in AI assistants: React and Vite on t
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
 ![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square&logo=amazonec2&logoColor=white)
 
+<p>
+  <img alt="Last commit" src="https://img.shields.io/github/last-commit/RajGenStack/new-projectsx-2004?style=flat-square&labelColor=0d1117&color=ff6b35">
+  <img alt="Top language" src="https://img.shields.io/github/languages/top/RajGenStack/new-projectsx-2004?style=flat-square&labelColor=0d1117&color=8b949e">
+  <img alt="Repository size" src="https://img.shields.io/github/repo-size/RajGenStack/new-projectsx-2004?style=flat-square&labelColor=0d1117&color=8b949e">
+</p>
+
+## What this demonstrates
+
+- A full-stack application wired end to end: a built front end, an API and a database, each in its own container
+- Integrating a hosted language model API behind an application interface
+- Serving the stack behind a reverse proxy with TLS certificates issued automatically
+
 ## Features
 
 - **AI assistants** powered by Groq (`llama-3.1-8b-instant`): an *Ask Rajan* chat, a job-description matcher, a cover-letter writer, a skill-gap analysis and a project explainer
